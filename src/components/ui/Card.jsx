@@ -20,16 +20,16 @@ const Card = React.forwardRef(function Card({
   className = '',
   ...props 
 }, ref) {
-  const baseClasses = 'rounded-xl overflow-hidden transition-all duration-300';
+  const baseClasses = 'rounded-lg sm:rounded-xl overflow-hidden transition-all duration-300';
   
   const variantClasses = {
-    elevated: 'bg-white shadow-lg border-2 border-orange-100',
-    outlined: 'bg-white border-2 border-orange-200',
+    elevated: 'bg-white shadow-md sm:shadow-lg border border-orange-100',
+    outlined: 'bg-white border border-orange-200',
     flat: 'bg-white',
   };
   
   const hoverClasses = hoverable 
-    ? 'hover:shadow-2xl hover:-translate-y-1 hover:border-orange-200' 
+    ? 'active:shadow-lg sm:hover:shadow-2xl sm:hover:-translate-y-1 active:scale-[0.98] sm:hover:border-orange-200' 
     : '';
     
   const clickableClasses = clickable || onClick 
@@ -58,11 +58,11 @@ const Card = React.forwardRef(function Card({
 // Card sub-components for consistent structure
 Card.Header = function CardHeader({ children, className = '', gradient = false }) {
   const gradientClass = gradient 
-    ? 'bg-gradient-to-r from-orange-600 to-orange-700' 
-    : 'bg-orange-600';
+    ? 'bg-gradient-to-r from-orange-500 to-orange-600' 
+    : 'bg-orange-500';
     
   return (
-    <div className={`${gradientClass} text-white px-4 py-3 ${className}`}>
+    <div className={`${gradientClass} text-white px-3 sm:px-4 py-2.5 sm:py-3 ${className}`}>
       {children}
     </div>
   );
@@ -70,9 +70,9 @@ Card.Header = function CardHeader({ children, className = '', gradient = false }
 
 Card.Body = function CardBody({ children, className = '', padding = 'md' }) {
   const paddingClasses = {
-    sm: 'p-3',
-    md: 'p-4 sm:p-6',
-    lg: 'p-6 sm:p-8',
+    sm: 'p-2.5 sm:p-3',
+    md: 'p-3 sm:p-4 md:p-6',
+    lg: 'p-4 sm:p-6 md:p-8',
   };
   
   return (
@@ -84,7 +84,7 @@ Card.Body = function CardBody({ children, className = '', padding = 'md' }) {
 
 Card.Footer = function CardFooter({ children, className = '' }) {
   return (
-    <div className={`px-4 py-3 bg-slate-50 border-t border-slate-200 ${className}`}>
+    <div className={`px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50 border-t border-slate-200 ${className}`}>
       {children}
     </div>
   );

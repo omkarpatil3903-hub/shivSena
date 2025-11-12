@@ -316,32 +316,32 @@ export default function Services() {
     return (
       <div className="fixed inset-0 bg-white z-50 overflow-y-auto">
         {/* Orange header */}
-        <div className="bg-orange-600 text-white py-4 sticky top-0 z-10 shadow-lg">
-          <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
+        <div className="bg-orange-500 text-white py-4 sm:py-6 sticky top-0 z-10 shadow-md backdrop-blur-sm">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center justify-between gap-2">
             <button
               onClick={handleBackClick}
-              className="inline-flex items-center gap-2 text-white hover:text-orange-100 transition"
+              className="inline-flex items-center justify-center gap-2 text-white hover:text-orange-50 transition-all duration-200 hover:scale-105 min-w-[44px] min-h-[44px] -ml-2 sm:ml-0"
             >
               <FiArrowLeft className="w-6 h-6" />
             </button>
-            <h1 className="text-center text-xl sm:text-2xl font-bold flex-1">{selectedMeeting.title}</h1>
-            <div className="w-6"></div>
+            <h1 className="text-center text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold flex-1 tracking-tight px-2">{selectedMeeting.title}</h1>
+            <div className="w-[44px] sm:w-6"></div>
           </div>
         </div>
 
         {/* Content */}
-        <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-6 sm:py-8 md:py-12">
           {/* Full Info Text (if available) */}
           {selectedMeeting.fullInfo && (
-            <div className="mb-12 bg-white rounded-lg shadow-lg p-6">
-              <h2 className="text-2xl font-bold text-slate-900 mb-4">
+            <div className="mb-8 sm:mb-10 md:mb-12 bg-white rounded-lg sm:rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6 md:p-8">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 mb-4 sm:mb-6">
                 {selectedMeeting.id === 3 ? 'क्रिडा व युवक कल्याण' : selectedMeeting.id === 4 ? 'महत्वाची विकास कामे २०२४' : selectedMeeting.title}
               </h2>
-              <ul className="space-y-3">
+              <ul className="space-y-2.5 sm:space-y-3">
                 {selectedMeeting.fullInfo.map((info, i) => (
                   <li key={i} className="flex gap-3">
-                    <span className="text-orange-600 font-bold">•</span>
-                    <p className="text-slate-700 text-base leading-relaxed">{info}</p>
+                    <span className="text-orange-500 font-bold text-base sm:text-lg flex-shrink-0">•</span>
+                    <p className="text-slate-700 text-sm sm:text-base md:text-lg leading-relaxed">{info}</p>
                   </li>
                 ))}
               </ul>
@@ -349,18 +349,18 @@ export default function Services() {
           )}
 
           {/* Images Section - Grid Layout */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
             {selectedMeeting.details.map((detail, i) => (
-              <div key={i} className="bg-white rounded-xl shadow-lg overflow-hidden border-2 border-orange-200 hover:shadow-xl transition">
+              <div key={i} className="bg-white rounded-lg sm:rounded-xl shadow-md overflow-hidden border border-orange-300/50 hover:shadow-xl hover:border-orange-400/70 hover:scale-[1.02] sm:hover:scale-105 transition-all duration-300">
                 {/* Image */}
                 <img
                   src={detail.image}
                   alt={detail.caption}
-                  className="w-full h-64 object-cover"
+                  className="w-full h-48 sm:h-56 md:h-64 object-cover"
                 />
                 {/* Caption below image */}
-                <div className="p-4 text-center bg-gradient-to-br from-orange-50 to-white">
-                  <p className="text-slate-700 text-base font-medium">
+                <div className="p-3 sm:p-4 md:p-5 text-center bg-gradient-to-br from-orange-50/80 to-white">
+                  <p className="text-slate-700 text-sm md:text-base font-medium leading-relaxed">
                     {detail.caption}
                   </p>
                 </div>
@@ -369,7 +369,7 @@ export default function Services() {
           </div>
 
           {/* Share Button */}
-          <div className="mt-8 text-center">
+          <div className="mt-6 sm:mt-8 text-center">
             <button
               onClick={() => {
                 if (navigator.share) {
@@ -384,18 +384,18 @@ export default function Services() {
                   alert('लिंक कॉपी केली!');
                 }
               }}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white hover:bg-blue-700 transition font-medium rounded-lg shadow-md"
+              className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 min-h-[44px] bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 transition-all duration-200 font-medium rounded-lg shadow-md hover:shadow-lg active:scale-95 sm:hover:scale-105 text-sm sm:text-base"
             >
-              <FiShare2 className="w-4 h-4" />
+              <FiShare2 className="w-4 h-4 sm:w-5 sm:h-5" />
               शेअर करा
             </button>
           </div>
 
           {/* Back button */}
-          <div className="mt-6 text-center pb-8">
+          <div className="mt-4 sm:mt-6 text-center pb-6 sm:pb-8">
             <button
               onClick={handleBackClick}
-              className="inline-flex items-center gap-2 px-8 py-3 bg-orange-600 text-white hover:bg-orange-700 transition font-medium rounded-lg shadow-lg"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 min-h-[44px] bg-orange-500 text-white hover:bg-orange-600 active:bg-orange-700 transition-all duration-200 font-medium rounded-lg shadow-md hover:shadow-lg active:scale-95 sm:hover:scale-105 text-sm sm:text-base"
             >
               <FiArrowLeft className="w-5 h-5" />
               मागे जा
@@ -408,7 +408,7 @@ export default function Services() {
 
   // Main grid view
   return (
-    <section id="meetings" className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-slate-50 to-orange-50/30 scroll-mt-16">
+    <section id="meetings" className="py-8 sm:py-12 md:py-16 lg:py-20 bg-gradient-to-br from-slate-50 via-white to-orange-50/20 scroll-mt-16">
       <Container>
         <SectionHeader 
           title="थोरांच्या भेटी"
@@ -416,7 +416,7 @@ export default function Services() {
         />
 
         {/* Grid of cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {meetings.map((meeting, index) => (
               <motion.div
                 key={meeting.id}
@@ -431,10 +431,10 @@ export default function Services() {
                   hoverable
                   clickable
                   onClick={() => handleCardClick(meeting)}
-                  className="group h-full flex flex-col"
+                  className="group h-full flex flex-col transition-all duration-300 active:scale-[0.98] sm:hover:scale-[1.02]"
                 >
                   <Card.Header gradient>
-                    <h3 className="font-bold text-lg text-center">{meeting.title}</h3>
+                    <h3 className="font-bold text-base sm:text-lg text-center py-1">{meeting.title}</h3>
                   </Card.Header>
                   
                   <div className="relative overflow-hidden">
@@ -444,19 +444,19 @@ export default function Services() {
                       aspectRatio="4/3"
                     />
                     {/* Overlay on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
-                      <span className="text-white font-semibold text-sm">क्लिक करा →</span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-all duration-300 flex items-end justify-center pb-3 sm:pb-4">
+                      <span className="text-white font-semibold text-sm md:text-base transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">क्लिक करा →</span>
                     </div>
                   </div>
                   
                   <Card.Body padding="md" className="flex-1">
-                    <p className="text-slate-700 text-base text-center leading-relaxed line-clamp-3">
+                    <p className="text-slate-600 text-xs sm:text-sm md:text-base text-center leading-relaxed line-clamp-3">
                       {meeting.desc}
                     </p>
                   </Card.Body>
                   
                   <Card.Footer className="flex justify-between items-center">
-                    <div className="flex items-center gap-1 text-xs text-slate-500">
+                    <div className="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500">
                       <FiUsers className="w-3 h-3" />
                       <span>भेट</span>
                     </div>
@@ -467,7 +467,7 @@ export default function Services() {
                         e.stopPropagation();
                         handleCardClick(meeting);
                       }}
-                      className="group-hover:text-orange-700 group-hover:translate-x-1 transition-transform"
+                      className="text-orange-500 hover:text-orange-600 active:text-orange-700 group-hover:translate-x-1 transition-all duration-200 text-xs sm:text-sm"
                     >
                       अधिक माहिती →
                     </Button>

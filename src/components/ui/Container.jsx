@@ -21,7 +21,7 @@ export default function Container({
     full: 'max-w-full',
   };
   
-  const paddingClass = noPadding ? '' : 'px-4 sm:px-6';
+  const paddingClass = noPadding ? '' : 'px-3 sm:px-4 md:px-6';
   
   return (
     <div className={`${sizeClasses[size]} mx-auto ${paddingClass} ${className}`}>
